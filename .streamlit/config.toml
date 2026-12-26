@@ -1,0 +1,22 @@
+[theme]
+base = "light"
+primaryColor = "#1E4FBF"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
+borderColor = "#E3E7EE"
+showWidgetBorder = true
+baseRadius = "8px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#0F1A2E"
+secondaryBackgroundColor = "#1C2B47"
+textColor = "#CFD6E4"
+borderColor = "#22304A"
+
+[server]
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
