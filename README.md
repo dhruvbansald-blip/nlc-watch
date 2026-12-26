@@ -22,27 +22,30 @@ With no file uploaded, the app shows **made-up sample data**, clearly labelled.
 
 ## Project layout
 
+All files sit in one folder, so they are easy to upload and edit on GitHub.
+
 ```
-app.py                  Streamlit entry point (navigation + sidebar)
-ui/                     the pages and shared helpers (formatting, filters)
-nlc_watch/              the data pipeline (no Streamlit in here)
-    config.py           EVERY rule and setting: cleaning fixes, limits, model settings
-    load.py             read .xlsx / .csv, check columns
-    clean.py            cleaning rules -> kept rows + removed rows with reasons
-    metrics.py          totals by week / category / product
-    watchlist.py        the weekly watch list (new / still on / came off)
-    groups.py           K-Means product groups
-    risk.py             Random Forest risk score + back-test
-    pipeline.py         runs all of the above
-    export.py           saves all results to one Excel file
-    sample.py           made-up export for demos and tests
-scripts/run_pipeline.py run the pipeline from the terminal, save Excel
-tests/                  pytest tests (run automatically on GitHub)
-.streamlit/config.toml  colours and upload size
+app.py              Streamlit entry point (navigation + sidebar)
+pages.py            the seven pages
+common.py           shared page helpers: loading, filters, rupee formatting
+config.py           EVERY rule and setting: cleaning fixes, limits, model settings
+load.py             read .xlsx / .csv, check columns
+clean.py            cleaning rules -> kept rows + removed rows with reasons
+metrics.py          totals by week / category / product
+watchlist.py        the weekly watch list (new / still on / came off)
+groups.py           K-Means product groups
+risk.py             Random Forest risk score + back-test
+pipeline.py         runs all of the above
+export.py           saves all results to one Excel file
+sample.py           made-up export for demos and tests
+run_pipeline.py     run the pipeline from the terminal, save Excel
+test_pipeline.py    pytest tests
+logo.svg            sidebar logo
+.streamlit/config.toml   colours and upload size
 ```
 
-**To change a rule or a limit, edit `nlc_watch/config.py`.** For example, the Onion premium and
-Apple Shimla box fixes are one-off fixes for the Oct–Dec 2026 file; remove or change them there.
+**To change a rule or a limit, edit `config.py`.** For example, the Onion premium and Apple Shimla
+box fixes are one-off fixes for the Oct–Dec 2026 file; remove or change them there.
 
 ---
 
@@ -68,8 +71,8 @@ python -m pytest
 Run the pipeline without the app (saves `outputs/nlc_watch_results.xlsx`):
 
 ```bash
-python scripts/run_pipeline.py data/FK_AGM_vs_NC_NLC_Comp_-_base_2026_12_15.xlsx
-python scripts/run_pipeline.py data/export.xlsx --week 2026-12-10
+python run_pipeline.py data/FK_AGM_vs_NC_NLC_Comp_-_base_2026_12_15.xlsx
+python run_pipeline.py data/export.xlsx --week 2026-12-10
 ```
 
 Put real exports in a `data/` folder. It is in `.gitignore`, so **real data never goes to GitHub.**
@@ -91,10 +94,9 @@ Risk scores can differ by a few products from the notebook, because the forest's
 
 ### 1. Put the code on GitHub
 1. Sign in at [github.com](https://github.com) → **New repository** → name it `nlc-watch` → **Create**.
-2. On the new repo page, click **uploading an existing file**.
-3. Drag in **everything inside** the `nlc-watch` folder (including the `.streamlit`, `.github`,
-   `nlc_watch`, `ui`, `scripts`, `tests` and `assets` folders) → **Commit changes**.
-   On a Mac, press `Cmd + Shift + .` in Finder to see the folders that start with a dot.
+2. Click **uploading an existing file**, drag in all the files from the folder → **Commit changes**.
+3. Add the theme file: **Add file → Create new file**, type `.streamlit/config.toml` as the name
+   (the slash makes the folder), paste the contents of that file, **Commit changes**.
 
 ### 2. Deploy on Streamlit Community Cloud (free)
 1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
@@ -118,7 +120,6 @@ Good to know:
 
 - Small edit: open the file on GitHub → pencil icon → edit → **Commit changes**. The app redeploys.
 - Bigger change: edit on your computer, run `python -m pytest`, then upload the changed files.
-- The **Actions** tab on GitHub runs the tests on every change and shows a red cross if something broke.
 
 ## Not in v1
 Other cities · wrong-price and sudden-jump alerts · AI summary in plain English ·

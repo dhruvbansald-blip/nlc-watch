@@ -6,11 +6,11 @@ import io
 import pandas as pd
 import streamlit as st
 
-from nlc_watch import config, pipeline
-from nlc_watch.export import to_excel
-from nlc_watch.load import InputError
-from nlc_watch.sample import make_sample
-from nlc_watch.watchlist import Limits
+import config, pipeline
+from export import to_excel
+from load import InputError
+from sample import make_sample
+from watchlist import Limits
 
 RED, GREEN, GREY, BLUE = "#C0262D", "#18794E", "#5B6473", "#1E4FBF"
 

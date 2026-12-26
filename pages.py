@@ -5,11 +5,11 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from nlc_watch import config, pipeline
-from nlc_watch.groups import summarise
-from nlc_watch.watchlist import Limits
+import config, pipeline
+from groups import summarise
+from watchlist import Limits
 
-from .common import (BLUE, GREEN, RED, day, gap_colour, header, inr, lakh, limits, only, pct,
+from common import (BLUE, GREEN, RED, day, gap_colour, header, inr, lakh, limits, only, pct,
                      results)
 
 

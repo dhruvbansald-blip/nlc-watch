@@ -8,8 +8,8 @@ from __future__ import annotations
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
-from . import config
-from .watchlist import Limits
+import config
+from watchlist import Limits
 
 DAY = pd.Timedelta(days=1)
 

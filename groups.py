@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-from . import config
+import config
 
 FEATURES = ["gap_pct", "swing", "costlier_pct"]
 

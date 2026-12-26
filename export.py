@@ -5,10 +5,10 @@ import io
 
 import pandas as pd
 
-from . import config, metrics
-from .groups import summarise
-from .pipeline import Results
-from .watchlist import Limits
+import config, metrics
+from groups import summarise
+from pipeline import Results
+from watchlist import Limits
 
 
 def to_excel(res: Results, limits: Limits | None = None, week_start=None) -> bytes:

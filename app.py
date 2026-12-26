@@ -1,8 +1,8 @@
 """NLC Watch: run with `streamlit run app.py`."""
 import streamlit as st
 
-from ui import pages
-from ui.common import excel_for, limits, results
+import pages
+from common import excel_for, limits, results
 
 st.set_page_config(page_title="NLC Watch", page_icon=":material/monitoring:", layout="wide")
 
@@ -16,7 +16,7 @@ nav = st.navigation([
     st.Page(pages.about, title="About", icon=":material/info:", url_path="about"),
 ])
 
-st.logo("assets/logo.svg", size="large")
+st.logo("logo.svg", size="large")
 
 with st.sidebar:
     st.file_uploader("NLC comparison export", type=["xlsx", "xls", "csv"], key="upload",

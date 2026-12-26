@@ -4,13 +4,13 @@ import io
 import pandas as pd
 import pytest
 
-from nlc_watch import config
-from nlc_watch.clean import clean, to_daily
-from nlc_watch.export import to_excel
-from nlc_watch.load import InputError, read_export
-from nlc_watch.pipeline import run
-from nlc_watch.sample import make_sample
-from nlc_watch.watchlist import Limits, make_watch
+import config
+from clean import clean, to_daily
+from export import to_excel
+from load import InputError, read_export
+from pipeline import run
+from sample import make_sample
+from watchlist import Limits, make_watch
 
 
 def row(day, skuid, sku, cat, nc, agm, billed=10):

@@ -1,16 +1,16 @@
 """Run the pipeline without the app and save every result to one Excel file.
 
-    python scripts/run_pipeline.py data/FK_AGM_vs_NC_NLC_Comp_-_base_2026_12_15.xlsx
-    python scripts/run_pipeline.py data/export.xlsx --week 2026-12-10 --out outputs/week_10_dec.xlsx
+    python run_pipeline.py data/FK_AGM_vs_NC_NLC_Comp_-_base_2026_12_15.xlsx
+    python run_pipeline.py data/export.xlsx --week 2026-12-10 --out outputs/week_10_dec.xlsx
 """
 import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nlc_watch.export import to_excel  # noqa: E402
-from nlc_watch.pipeline import run_file  # noqa: E402
+from export import to_excel  # noqa: E402
+from pipeline import run_file  # noqa: E402
 
 
 def main() -> None:
